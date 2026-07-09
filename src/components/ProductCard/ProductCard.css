@@ -1,0 +1,18 @@
+.product-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.add-cart-btn {
+  margin-top: 1rem;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.add-cart-btn:hover:not(:disabled) {
+  background: #111;
+  transform: translateY(-1px);
+}
+
+.add-cart-btn:hover {
+  opacity: 0.9;
+}

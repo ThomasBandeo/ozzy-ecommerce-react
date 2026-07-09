@@ -1,0 +1,21 @@
+.cart-container {
+    position: relative;
+    display: flex;
+    padding-right: 4px;
+}
+
+.quantity-products {
+    position: absolute;
+    top: -5px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-quantity-bg);
+    color: var(--color-surface);
+    font-size: var(--font-xs);
+    font-weight: var(--weight-bold);
+    border-radius: 50%;
+}

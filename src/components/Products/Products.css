@@ -1,0 +1,364 @@
+/* ------ ------ */
+
+.products {
+    width: 100%;
+    padding: 4rem 3rem 4rem 3rem; /* Padding superior para el header de OZZY */
+    box-sizing: border-box;
+}
+
+.section-title {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: var(--font-xl);
+    font-weight: var(--weight-regular);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+/* ======================================================================= */
+/* SIMETRÍA ABSOLUTA PARA EL TOOLBAR (Estilo Drake Urban)                  */
+/* ======================================================================= */
+.collection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-top: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 1.2rem 0;
+    margin: 0 auto 3rem auto;
+    box-sizing: border-box;
+    position: sticky;
+    top: 70px;             
+    background-color: #ffffff;
+    z-index: 90;          
+}
+
+.toolbar-left {
+    flex: 1;
+    width: 33.333%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+}
+
+.toolbar-center {
+    flex: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.toolbar-right {
+    flex: 1;
+    width: 33.333%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* ======================================================================= */
+/* DROPDOWN PERSONALIZADO                   */
+/* ======================================================================= */
+.custom-dropdown {
+    position: relative;
+    user-select: none;
+    font-family: inherit;
+}
+
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--color-text);
+    padding: 6px 0;
+}
+
+.chevron-icon {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gira la flecha suavemente al abrir */
+.dropdown-trigger.open .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Menú flotante desplegable */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    padding: 0.5rem 0;
+    list-style: none;
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+    animation: slideDownFade 0.2s ease-out;
+}
+
+.dropdown-menu li {
+    font-size: var(--font-xs);
+    letter-spacing: .05em;
+    color: var(--color-text-muted);
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    text-align: left;
+}
+
+.dropdown-menu li:hover {
+    background-color: #f8f8f8;
+    color: var(--color-text);
+}
+
+/* Elemento activo dentro del panel */
+.dropdown-menu li.selected {
+    color: var(--color-text);
+    font-weight: 600;
+    background-color: #f5f5f5;
+}
+
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================================================= */
+/* CONFIGURACIÓN DE BOTONES DE CONTROL DE GRILLA                          */
+/* ======================================================================= */
+.grid-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    transition: color 0.2s ease;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 2px;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+}
+
+.grid-btn svg {
+    display: block;
+    margin: auto;
+    overflow: visible;
+}
+
+.grid-btn:hover, 
+.grid-btn.active {
+    color: var(--color-text);
+}
+
+.products-count {
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: .15em;
+    color: var(--color-text);
+}
+
+/* ======================================================================= */
+/* COMPORTAMIENTO DE DISEÑO PARTIDO (Abajo del Toolbar)                    */
+/* ======================================================================= */
+.products-layout-split {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 4rem;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.products-layout-full {
+    width: 100%;
+}
+
+.products-sidebar-area {
+    position: sticky;
+    top: 160px;
+}
+
+/* ======================================================================= */
+/* GRILLAS DINÁMICAS (3, 4 y 6 Columnas)                                   */
+/* ======================================================================= */
+.products-grid {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.products-grid.columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.products-grid.columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.products-grid.columns-6 {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+}
+
+.products-grid.columns-6 .product-card {
+    padding: 0.75rem;
+}
+
+/* TARJETAS DE PRODUCTO GENERALES */
+.product-card {
+    background: #ffffff; 
+    border: 1px solid var(--color-border-light);
+    padding: 1rem;
+    border-radius: 12px; 
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06); 
+}
+
+.product-image {
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.product-info h3 {
+    font-size: var(--font-md);
+    font-weight: 500; 
+    text-transform: capitalize;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.badge {
+    font-size: var(--font-xs);
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.price {
+    font-size: var(--font-lg);
+    font-weight: 700;
+}
+
+#drops {
+    scroll-margin-top: 80px;
+}
+
+/* ======================================================================= */
+/* RESPONSIVE PARA MOBILE Y TABLETS                                        */
+/* ======================================================================= */
+@media (max-width: 1024px) {
+    .products-layout-split {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-sidebar-area {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .products {
+        padding: 4rem 1rem 2rem 1rem;
+    }
+
+    .section-title {
+        margin-bottom: 1.5rem;
+        font-size: var(--font-lg);
+        letter-spacing: 3px;
+    }
+
+    .collection-toolbar {
+        margin-bottom: 2rem;
+        padding: 0.8rem 0;
+    }
+    
+    .toolbar-left {
+        display: none; 
+    }
+    
+    .toolbar-center {
+        flex: 1;
+        justify-content: flex-start;
+    }
+    
+    .toolbar-right {
+        flex: 1;
+    }
+
+    .products-grid.columns-3,
+    .products-grid.columns-4,
+    .products-grid.columns-6 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .product-card {
+        padding: 0.75rem; 
+    }
+
+    .product-info h3 {
+        font-size: var(--font-sm); 
+    }
+
+    .price {
+        font-size: var(--font-md);
+    }
+}
+
+@media (max-width: 400px) {
+    .products-grid.columns-3,
+    .products-grid.columns-4,
+    .products-grid.columns-6 {
+        grid-template-columns: 1fr;
+    }
+}

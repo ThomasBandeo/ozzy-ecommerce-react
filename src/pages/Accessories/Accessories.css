@@ -1,0 +1,38 @@
+.coming-page {
+    min-height: calc(100vh - 70px); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px; 
+    box-sizing: border-box;
+}
+
+.coming-page h1 {
+    font-family: var(--font-family-display, serif);
+    font-size: 3.5rem; 
+    letter-spacing: .2em;
+    margin-bottom: 16px;
+    color: #111111;
+    line-height: 1.1;
+}
+
+.coming-page p {
+    font-size: 1rem;
+    color: var(--color-text-muted, #64748b);
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+    .coming-page h1 {
+        font-size: 1.8rem; 
+        letter-spacing: .15em; 
+        margin-bottom: 12px;
+    }
+    
+    .coming-page p {
+        font-size: 0.9rem;
+        padding: 0 10px; 
+    }
+}
