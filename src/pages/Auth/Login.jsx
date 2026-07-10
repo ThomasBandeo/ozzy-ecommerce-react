@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { auth, googleProvider, signInWithPopup } from '../../services/firebase'; 
 import './Auth.css';
 
 function Login() {
@@ -18,18 +19,24 @@ function Login() {
     navigate(from, { replace: true });
   }
 
-  // Simulación del Login con Google fluida y realista
-  function handleGoogleLogin() {
-    setIsLoadingGoogle(true);
-    
-    // Simulamos la pequeña espera de la ventana emergente de Google
-    setTimeout(() => {
-      setIsLoadingGoogle(false);
-      // Logueamos con una cuenta ficticia simulando el retorno de Google
-      login('thomas.bandeo.google@gmail.com');
+  const handleGoogleLogin = async () => {
+    try {
+      setIsLoadingGoogle(true); 
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
+      
+      console.log("Usuario logueado con éxito:", user);
+      
+      login(user.email); 
+      
       navigate(from, { replace: true });
-    }, 1200); 
-  }
+
+    } catch (error) {
+      console.error("Error al iniciar sesión con Google:", error.message);
+    } finally {
+      setIsLoadingGoogle(false);
+    }
+  };
 
   return (
     <main className='auth-page'>
