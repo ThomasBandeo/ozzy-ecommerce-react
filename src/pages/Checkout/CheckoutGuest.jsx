@@ -1,5 +1,6 @@
 import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { useCheckout } from "../../context/CheckoutContext";
 import { calcularTotalPrice } from "../../services/cartService";
 import { crearOrden } from "../../services/orderService";
 
@@ -7,6 +8,7 @@ import "./CheckoutGuest.css";
 
 function CheckoutGuest() {
   const { cart, clearCart } = useCart();
+  const { localidad, costoEnvio, limpiarCheckout } = useCheckout();
   const navigate = useNavigate();
   const total = calcularTotalPrice(cart);
 
@@ -16,16 +18,17 @@ function CheckoutGuest() {
     const formData = new FormData(event.target);
     const data = Object.fromEntries(formData);
 
-    crearOrden(total, data);
+    crearOrden(total + costoEnvio, data);
 
     clearCart();
+    limpiarCheckout();
     navigate("/checkout/success");
   }
 
   return (
     <main className="checkout-page-split">
       
-      {/* COLUMNA IZQUIERDA: FORMULARIO MODERNIZADO */}
+      {/* COLUMNA IZQUIERDA: FORMULARIO */}
       <section className="checkout-form-column">
         <div className="checkout-form-inner">
           
@@ -61,7 +64,14 @@ function CheckoutGuest() {
                 <input type="text" id="postalCode" name="postalCode" placeholder="Código postal" required />
               </div>
               <div className="form-group-modern">
-                <input type="text" id="city" name="city" placeholder="Ciudad" required />
+                <input 
+                  type="text" 
+                  id="city" 
+                  name="city" 
+                  defaultValue={localidad || ""} 
+                  placeholder="Ciudad" 
+                  required 
+                />
               </div>
             </div>
 
@@ -73,7 +83,7 @@ function CheckoutGuest() {
         </div>
       </section>
 
-      {/* COLUMNA DERECHA: RESUMEN DE COMPRA (INTACTA) */}
+      {/* COLUMNA DERECHA: RESUMEN DE COMPRA */}
       <section className="checkout-summary-column">
         <div className="summary-inner">
           <h3>Resumen del pedido</h3>
@@ -92,7 +102,7 @@ function CheckoutGuest() {
                   </div>
                 </div>
                 <span className="product-item-price">
-                  ${item.price * item.quantity}
+                  ${(item.price * item.quantity).toLocaleString("es-AR")}
                 </span>
               </div>
             ))}
@@ -104,12 +114,16 @@ function CheckoutGuest() {
               <span>${total.toLocaleString("es-AR")}</span>
             </div>
             <div className="summary-line">
-              <span>Envío</span>
-              <span className="shipping-free">Gratis</span>
+              <span>
+                {localidad ? `Envío a ${localidad}` : "Envío"}
+              </span>
+              <span className="shipping-free">
+                {costoEnvio > 0 ? `$${costoEnvio.toLocaleString("es-AR")}` : "Gratis"}
+              </span>
             </div>
             <div className="summary-line total-line">
               <span>Total a pagar</span>
-              <strong>${total.toLocaleString("es-AR")}</strong>
+              <strong>${(total + costoEnvio).toLocaleString("es-AR")}</strong>
             </div>
           </div>
 

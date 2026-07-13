@@ -9,17 +9,7 @@ function CartSummary({ onClose }) {
 
   return (
     <div className='cart-summary-footer'>
-      <div className='summary-line'>
-        <span>Subtotal</span>
-        <span>${total.toLocaleString('es-AR')}</span>
-      </div>
-
-      <div className='summary-line'>
-        <span>Envio</span>
-        <span className='shipping-free'>Gratis</span>
-      </div>
-
-      <div className='summary-line total-line'>
+      <div className='cart-total-block'>
         <span>Total</span>
         <strong>${total.toLocaleString('es-AR')}</strong>
       </div>

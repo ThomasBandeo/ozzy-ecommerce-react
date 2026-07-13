@@ -24,13 +24,8 @@ function Login() {
       setIsLoadingGoogle(true); 
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
-      
-      console.log("Usuario logueado con éxito:", user);
-      
       login(user.email); 
-      
       navigate(from, { replace: true });
-
     } catch (error) {
       console.error("Error al iniciar sesión con Google:", error.message);
     } finally {
