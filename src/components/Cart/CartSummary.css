@@ -10,35 +10,29 @@
   z-index: 10;
 }
 
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.88rem;
-  margin-bottom: 0.5rem;
-  color: #555555;
+/* Bloque aislado para la fila del Total */
+.cart-total-block {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  border: none !important; /* Rompe el borde negro heredado */
+  padding: 0 !important;
 }
 
-.shipping-free {
-  color: #2b7f4e;
-  font-weight: 500;
-}
-
-.total-line {
-  border-top: 1px dashed #cbd5e1;
-  margin-top: 0.75rem;
-  padding-top: 0.85rem;
-  margin-bottom: 1.25rem;
+.cart-total-block span {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: #111111;
 }
 
-.total-line span {
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.total-line strong {
-  font-size: 1.25rem;
+.cart-total-block strong {
+  font-size: 1.35rem;
   font-weight: 700;
+  color: #111111;
 }
 
 .btn-checkout-cart {

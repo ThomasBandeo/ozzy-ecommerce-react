@@ -6,6 +6,7 @@ import App from './App.jsx';
 
 import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
+import { CheckoutProvider } from './context/CheckoutContext.jsx';
 import { OverlayProvider } from "./context/OverlayContext.jsx";
 
 import './styles/global.css';
@@ -15,9 +16,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <AuthProvider>
       <CartProvider>
-        <OverlayProvider>
-          <App />
-        </OverlayProvider>
+        <CheckoutProvider>
+          <OverlayProvider>
+            <App />
+          </OverlayProvider>
+        </CheckoutProvider>
       </CartProvider>
     </AuthProvider>
   </BrowserRouter>
