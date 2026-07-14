@@ -4,7 +4,7 @@
 
 OZZY es una plataforma de e-commerce moderna, modular y de alto rendimiento orientada a la moda urbana, desarrollada desde cero con **React**. El proyecto simula con precisión una experiencia de compra completa de extremo a extremo, implementando un diseño SPA (Single Page Application) fluido, control estricto de flujos en el Checkout, y gestión de estado persistente.
 
-> 🌐 **Deploy en producción:** [Visitar OZZY E-commerce](https://ozzy-ecommerce.vercel.app/)
+> 🌐 **Deploy en producción:** [Visitar OZZY E-commerce](https://ozzy-ecommerce-react.vercel.app/)
 > *(Nota: El proyecto cuenta con un diseño optimizado bajo el enfoque Mobile-First, ideal para visualización en dispositivos móviles).*
 
 ---
