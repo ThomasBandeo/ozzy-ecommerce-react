@@ -88,7 +88,7 @@ const products = [
     category: "outerwear",
     badge: null,
     price: 200000,
-    available: true,
+    available: false,
     images: {
       main: "/assets/images/outerwear/g1.avif",
       gallery: [
@@ -216,7 +216,7 @@ const products = [
     category: "outerwear",
     badge: null,
     price: 360000,
-    available: false,
+    available: true,
     images: {
       main: "/assets/images/outerwear/h1.avif",
       gallery: [
