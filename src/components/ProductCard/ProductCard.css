@@ -16,3 +16,45 @@
 .add-cart-btn:hover {
   opacity: 0.9;
 }
+
+.product-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.no-stock-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #ff3b30; 
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  z-index: 10;
+  pointer-events: none; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.product-card.out-of-stock {
+  opacity: 0.7; 
+  transition: opacity 0.3s ease;
+}
+
+.product-card.out-of-stock img {
+  filter: grayscale(40%);
+}
+
+.product-card.out-of-stock h3,
+.product-card.out-of-stock .price {
+  color: #888888;
+}
+
+.out-of-stock-link,
+.out-of-stock-link * {
+  cursor: not-allowed;
+}

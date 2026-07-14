@@ -1,120 +1,73 @@
-# OZZY - Fashion Store
+# OZZY - Fashion Store ⚡
 
 ![Vista previa](./preview.png)
 
-OZZY es una aplicación e-commerce desarrollada con React que simula la experiencia de compra de una tienda de indumentaria moderna.
+OZZY es una plataforma de e-commerce moderna, modular y de alto rendimiento orientada a la moda urbana, desarrollada desde cero con **React**. El proyecto simula con precisión una experiencia de compra completa de extremo a extremo, implementando un diseño SPA (Single Page Application) fluido, control estricto de flujos en el Checkout, y gestión de estado persistente.
 
-El proyecto fue desarrollado con fines educativos para poner en práctica el desarrollo de interfaces modernas, el manejo de estado global mediante Context API y la navegación entre distintas vistas utilizando React Router.
+> 🌐 **Deploy en producción:** [Visitar OZZY E-commerce](https://ozzy-ecommerce.vercel.app/)
+> *(Nota: El proyecto cuenta con un diseño optimizado bajo el enfoque Mobile-First, ideal para visualización en dispositivos móviles).*
 
-## Características
+---
 
-* Catálogo de productos dividido por categorías.
-* Vista de detalle de cada producto.
-* Selección de talle antes de agregar al carrito.
-* Carrito de compras con:
+## 🛠️ Tecnologías y Herramientas
 
-  * Agregar productos.
-  * Modificar cantidades.
-  * Eliminar productos.
-  * Persistencia mediante LocalStorage.
-* Sistema de autenticación simulado.
-* Compra como miembro.
-* Compra como invitado.
-* Resumen de compra y confirmación de pedido.
-* Navegación entre páginas utilizando React Router.
-* Diseño responsive para dispositivos móviles y escritorio.
-* Arquitectura basada en componentes reutilizables y organización modular.
+* **Core:** React (Functional Components + Hooks)
+* **Routing:** React Router DOM (Navegación declarativa, rutas dinámicas y Scroll Restoration)
+* **State Management:** Context API (Estados globales unificados para Carrito, Autenticación y Overlays)
+* **Styling:** CSS3 Vanilla con variables globales (Custom Properties), Flexbox, CSS Grid y breakpoints optimizados para Mobile/Desktop
+* **Persistencia:** LocalStorage API para persistencia de sesión y estado del carrito
+* **Version Control:** Git & GitHub (Flujo de trabajo basado en ramas como `feature/*`)
 
-## Tecnologías utilizadas
+---
 
-* React
-* React Router DOM
-* Context API
-* JavaScript (ES6+)
-* CSS3
-* LocalStorage
+## 📦 Arquitectura y Organización del Código
 
-## Estructura del proyecto
+El proyecto adopta una **arquitectura modular orientada a responsabilidades únicas**, facilitando la escalabilidad, legibilidad y el mantenimiento del código:
 
-```
+```text
 src/
-│
-├── components/
-├── context/
-├── data/
-├── hooks/
-├── pages/
-├── services/
-├── styles/
-├── utils/
-└── App.jsx
-```
+├── components/   # Componentes atómicos e interactivos reutilizables (ProductCard, Navbar, etc.)
+├── context/      # Proveedores de estado global (CartContext, AuthContext)
+├── data/         # Mock de base de datos indexada (products.js)
+├── hooks/        # Hooks personalizados para simplificar lógica de renderizado
+├── pages/        # Componentes de vista principal y ruteo estructural (Home, Checkout, ProductDetail)
+├── services/     # Capa de lógica de negocio (procesamiento de órdenes, validaciones de stock)
+├── styles/       # Estilos compartidos y variables globales de diseño
+├── utils/        # Funciones auxiliares y formateadores de datos (precios, strings)
+└── App.jsx       # Enrutador principal y configuración del entorno de React
 
-## Arquitectura
 
-El proyecto está organizado siguiendo una estructura modular donde cada responsabilidad se encuentra separada:
+---
 
-* **components/** contiene los componentes reutilizables de la interfaz.
-* **pages/** agrupa las páginas principales de la aplicación.
-* **context/** administra el estado global (carrito, autenticación y overlays).
-* **services/** concentra la lógica de negocio y utilidades relacionadas con carrito y órdenes.
-* **hooks/** incluye hooks personalizados.
-* **utils/** contiene funciones auxiliares reutilizables.
+## 🚀 Funcionalidades Clave Implementadas
 
-## Funcionalidades implementadas
+### 1. Catálogo Avanzado e Interactivo
+* **Visualización Dinámica de Grillas:** Permite alternar en tiempo real la disposición del catálogo entre grillas de 3, 4 y 6 columnas con transiciones fluidas.
+* **Filtros de Búsqueda y Ordenamiento:** Motor de filtrado concurrente que procesa búsqueda semántica, filtrado por categorías, rangos de precio con slider reactivo y ordenamiento menor/mayor precio.
+* **Gestión Inteligente de Stock:** * Indicadores visuales en tiempo real (`Sin Stock`) con atenuación y desaturación mediante CSS para productos no disponibles.
+  * Bloqueo lógico a nivel UX: uso de cursores `not-allowed` combinados con `e.preventDefault()` en el enrutamiento para inhabilitar por completo la navegación a fichas técnicas de productos agotados.
 
-### Catálogo
+### 2. Carrito de Compras de Alta Fidelidad
+* **Sincronización Persistente:** Modificaciones en tiempo real (agregar, restar cantidad, eliminar ítem) sincronizadas automáticamente con `LocalStorage`.
+* **Cálculo Reactivo:** Actualización instantánea de subtotales, totales y volumen de artículos en el Badge del Navbar.
+* **Control de Selección Obligatoria:** Validación del ciclo de vida de la prenda exigiendo la selección de talles antes de la incorporación al carrito.
 
-* Navegación por categorías.
-* Filtros por disponibilidad y precio.
-* Ordenamiento por precio.
-* Cambio dinámico de cantidad de columnas.
+### 3. Flujo de Checkout Adaptativo (Mobile-First)
+* **Gestión de Destinos Realista:** Selector dinámico y estilizado para provincias y localidades de envío, optimizado nativamente para su correcta usabilidad en pantallas móviles reducidas.
+* **Estrategia Multicanal:** Soporte integrado para compras rápidas mediante flujos diferenciados para **Miembros Registrados** y **Usuarios Invitados**.
+* **Motor de Simulación de Órdenes:** Generación de resúmenes de facturación detallados y procesamiento seguro de la orden de compra.
 
-### Carrito
+### 4. Sistema de Autenticación Completo (Firebase)
+* **Registro e Inicio de Sesión:** Autenticación de usuarios real integrada con Firebase Auth.
+* **Proveedores de Acceso:** Soporte de inicio de sesión rápido mediante **Google Sign-In** y correo tradicional.
+* **Persistencia de Sesión:** Manejo robusto del estado del usuario autenticado para mantener la consistencia entre recargas de página.
 
-* Persistencia de datos.
-* Gestión de cantidades.
-* Eliminación de productos.
-* Cálculo automático del total.
+---
 
-### Checkout
+## 📈 Próximos Objetivos de Desarrollo
 
-* Compra como usuario registrado.
-* Compra como invitado.
-* Confirmación de pedido.
-* Simulación de creación de orden.
+Para evolucionar el ecosistema de OZZY hacia un entorno productivo de gran escala, se planifican los siguientes hitos:
 
-### Usuario
-
-* Inicio de sesión simulado.
-* Persistencia del usuario.
-* Menú de usuario.
-* Cierre de sesión.
-
-## Objetivos del proyecto
-
-Este proyecto fue desarrollado con fines educativos para practicar:
-
-* Componentización.
-* Reutilización de código.
-* Manejo de estado global.
-* Navegación entre rutas.
-* Diseño responsive.
-* Buenas prácticas de organización en React.
-
-## Estado del proyecto
-
-Versión actual: **v1.0**
-
-El proyecto se encuentra finalizado en su versión 1.0, con todas las funcionalidades principales implementadas.
-
-Las próximas versiones estarán enfocadas en incorporar características propias de una aplicación de producción.
-
-* Integración con backend.
-* Persistencia mediante base de datos.
-* Autenticación completa.
-* Pasarela de pagos.
-* Historial de pedidos.
-* Panel de administración.
-* Buscador funcional.
-* Filtros avanzados.
+1. **Base de Datos en Tiempo Real:** Migración completa del archivo `products.js` a una base de datos Firebase Firestore para el control de stock concurrente.
+2. **Pasarela de Pagos Real:** Integración de la API de Stripe o Mercado Pago en modo Sandbox.
+3. **Buscador en Tiempo Real:** Implementación de una barra de búsqueda funcional en el header con filtrado predictivo sobre el catálogo de productos.
